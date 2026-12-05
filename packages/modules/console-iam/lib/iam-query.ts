@@ -36,6 +36,10 @@ export const iamKeys = {
     all: [...ROOT, "permission-groups"] as const,
     detail: (groupId: number) => [...ROOT, "permission-groups", "detail", groupId] as const,
   },
+  oauthClients: {
+    /** Every OAuth-client query; a create or revoke invalidates the whole list. */
+    all: [...ROOT, "oauth-clients"] as const,
+  },
 };
 
 const STATUSES: readonly IamUserStatus[] = ["ACTIVE", "INACTIVE", "PENDING_APPROVAL"];

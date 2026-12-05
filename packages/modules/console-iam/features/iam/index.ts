@@ -38,6 +38,15 @@ export type {
   IamPermissionGroupsPort,
   IamPermissionGroupsProps,
 } from "../iam-permission-groups/types";
+export { IamOAuthClientsPage } from "../iam-oauth-clients/iam-oauth-clients-page";
+export type {
+  IamOAuthClient,
+  IamOAuthClientAction,
+  IamOAuthClientInput,
+  IamOAuthClientsLabels,
+  IamOAuthClientsPort,
+  IamOAuthClientsProps,
+} from "../iam-oauth-clients/types";
 export type { IamUser, IamUserInput, IamUserPage, IamUserQuery, IamUserStatus } from "../../lib/iam-types";
 export { userDisplayName } from "../../lib/iam-types";
 // DTO ↔ module-type mappings are the host transport's shape layer (ADR-084);
