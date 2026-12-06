@@ -29,6 +29,9 @@ export default defineConfig({
       "@/fewbie/modules/console-kit/components/table-shell": fileURLToPath(
         new URL("./packages/modules/console-kit/components/table-shell.tsx", import.meta.url),
       ),
+      "@/fewbie/modules/console-kit/lib/pagination": fileURLToPath(
+        new URL("./packages/modules/console-kit/lib/pagination.ts", import.meta.url),
+      ),
       // Cross-item imports go through the item's public entry.
       "@/fewbie/modules/notification-center/components/notification-presentation": fileURLToPath(
         new URL(
