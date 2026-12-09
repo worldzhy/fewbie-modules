@@ -33,7 +33,6 @@ snapshot is regenerated, never hand-edited (ADR-058 in `devbie`).
 | `account-access`       | `src/fewbie/modules/account-access/**`       | Login page, password reset and the `auth` plus password-policy libs                                           |
 | `account-settings`     | `src/fewbie/modules/account-settings/**`     | Profile, security and preferences settings features                                                           |
 | `copilot`              | `src/fewbie/modules/copilot/**`              | Resizable chat dock with tool cards, confirmations and result blocks; transport and page scope are host ports |
-| `data-table`           | `src/fewbie/modules/data-table/**`           | Generic data table with client-side sorting and pagination                                                    |
 | `frontend-monitor-sdk` | `src/fewbie/modules/frontend-monitor-sdk/**` | Browser-side monitoring component for the root layout                                                         |
 | `notification-center`  | `src/fewbie/modules/notification-center/**`  | Header bell and unread ticker plus detail sheet/panel; data, copy and categories are host ports               |
 | `sse-stream`           | `src/fewbie/modules/sse-stream/**`           | SSE frame decoder; the request and auth stay in the host                                                      |

@@ -31,7 +31,7 @@ A directory belongs here only when all of these hold:
 - Target directories follow one granularity rule: a unit that carries a
   `contract` opens a target directory named after its main file
   (`features/login-page/login-page.tsx`); files with no contract stay flat at
-  the layer root (`components/data-table/data-table.tsx`). A target directory
+  the layer root (`components/table-shell.tsx`). A target directory
   name never repeats the module name — `widgets/copilot-dock`, not
   `widgets/copilot`.
 - Layers are derived from file paths, not declared by the module type
