@@ -32,8 +32,8 @@ export default defineConfig({
       "@/fewbie/modules/console-kit/lib/pagination": fileURLToPath(
         new URL("./packages/modules/console-kit/lib/pagination.ts", import.meta.url),
       ),
-      "@/fewbie/modules/data-table/components/table": fileURLToPath(
-        new URL("./packages/modules/data-table/components/table.tsx", import.meta.url),
+      "@/fewbie/modules/table/components/table": fileURLToPath(
+        new URL("./packages/modules/table/components/table.tsx", import.meta.url),
       ),
       // Cross-item imports go through the item's public entry.
       "@/fewbie/modules/notification-center/components/notification-presentation": fileURLToPath(
