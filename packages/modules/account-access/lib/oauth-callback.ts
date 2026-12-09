@@ -1,7 +1,7 @@
+import { isSafeInternalPath } from "@/fewbie/framework/security/safe-path";
+
 /** Cookie the backend sets on the OAuth callback with the hash's proof value. */
 export const OAUTH_PROOF_COOKIE = "oauthCallbackProof";
-
-const MAX_INTERNAL_PATH_LENGTH = 2048;
 
 export type OAuthCallbackResult =
   | {
@@ -26,14 +26,6 @@ function readCookie(cookieHeader: string, name: string): string | null {
     }
   }
   return null;
-}
-
-function isSafeInternalPath(path: string | null): path is string {
-  if (!path || path.length > MAX_INTERNAL_PATH_LENGTH) return false;
-  if (!path.startsWith("/") || path.startsWith("//")) return false;
-  if (path.includes("\\")) return false;
-  if (/[\u0000-\u001f\u007f]/.test(path)) return false;
-  return true;
 }
 
 /** Verify the browser's single-use proof and parse the host session hash. */
