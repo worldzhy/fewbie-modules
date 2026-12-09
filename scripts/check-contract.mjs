@@ -110,6 +110,7 @@ const FRAMEWORK_MODULES = new Set([
   "@/fewbie/framework/states/empty-state",
   "@/fewbie/framework/states/error-state",
   "@/fewbie/framework/feedback/confirm-dialog",
+  "@/fewbie/framework/security/safe-path",
 ]);
 /**
  * Layers each manifest type may install into. A feature stays a feature so host

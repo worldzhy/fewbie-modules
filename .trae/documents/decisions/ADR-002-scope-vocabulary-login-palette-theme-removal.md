@@ -1,6 +1,7 @@
 # ADR-002: notification-center 契约去宿主词汇、login-shell 可换肤、回收 theme 模块
 
-状态：已采纳
+状态：已采纳（D4 由 devbie ADR-088 取代）
+Superseded by: devbie ADR-088（2026-12-09，仅 D4「data-table 保留」；D1/D2/D3 仍然生效）
 日期：2026-11-26
 关系：落实 devbie ADR-080 D2（协议真源归模块）与 round107 前端复用评审 R107-11 / R107-12 / R107-13
 
