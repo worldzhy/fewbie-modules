@@ -1,7 +1,7 @@
 {
   "name": "account-access",
   "title": "Account access",
-  "description": "Sign-in, forgot-password and OAuth callback pages as copy-assemblable features, plus the password-policy predicate and provider marks. Credentials, session handling, callback transport and recovery transport stay in the host through declared ports and labels.",
+  "description": "Sign-in, forgot-password and OAuth callback pages as copy-assemblable features, plus the password-policy predicate and the sign-in provider catalog (brand marks and brand names). Credentials, session handling, callback transport and recovery transport stay in the host through declared ports and labels; the host only picks which providers it enables.",
   "type": "registry:block",
   "files": [
     "src/fewbie/modules/account-access/features/login-page/index.ts",
@@ -16,13 +16,14 @@
     "src/fewbie/modules/account-access/features/oauth-callback/types.ts",
     "src/fewbie/modules/account-access/features/oauth-callback/oauth-callback.tsx",
     "src/fewbie/modules/account-access/lib/auth.ts",
+    "src/fewbie/modules/account-access/lib/login-providers.tsx",
     "src/fewbie/modules/account-access/lib/oauth-callback.ts",
     "src/fewbie/modules/account-access/lib/password-policy.ts",
     "src/fewbie/modules/account-access/lib/provider-marks.tsx"
   ],
   "registryDependencies": [],
   "contract": {
-    "version": "2.4.0",
+    "version": "3.0.0",
     "framework": "^1.20.0",
     "entry": "src/fewbie/modules/account-access/features/login-page/index.ts",
     "labels": [

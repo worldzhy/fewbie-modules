@@ -105,6 +105,38 @@ describe("login-page conformance", () => {
   });
 });
 
+describe("login-page provider catalog", () => {
+  function renderWithProviders(locale?: "en" | "zh") {
+    return render(
+      <LoginPage
+        labels={makeLabels<LoginLabels>()}
+        port={{ signIn: vi.fn().mockResolvedValue({ ok: true }), sendVerificationCode: vi.fn() }}
+        oauthProviders={[
+          { id: "nightwatch", href: "/auth/login-by-nightwatch" },
+          { id: "lark", href: "/auth/login-by-lark" },
+        ]}
+        locale={locale}
+      />,
+    );
+  }
+
+  it("renders the brand name from the catalog, not from host labels", () => {
+    renderWithProviders();
+    expect(screen.getByRole("link", { name: "NightWatch" })).toHaveAttribute("href", "/auth/login-by-nightwatch");
+    expect(screen.getByRole("link", { name: "Lark" })).toHaveAttribute("href", "/auth/login-by-lark");
+  });
+
+  it("localises the brand name from the locale prop", () => {
+    renderWithProviders("zh");
+    expect(screen.getByRole("link", { name: "飞书" })).toBeInTheDocument();
+  });
+
+  it("hides the divider when the host enables no provider", () => {
+    render(<LoginPage labels={makeLabels<LoginLabels>()} port={{ signIn: vi.fn(), sendVerificationCode: vi.fn() }} />);
+    expect(screen.queryByText("label:orContinueWith")).not.toBeInTheDocument();
+  });
+});
+
 describe("login-shell palette", () => {
   it("renders the night palette by default", () => {
     const { container } = render(<LoginShell>sign-in</LoginShell>);
