@@ -13,7 +13,7 @@ import { isEmail, VERIFICATION_CODE_LENGTH, DEFAULT_RESEND_SECONDS } from "../..
 import { loginProviders } from "../../lib/login-providers";
 import { MIN_PASSWORD_LENGTH } from "../../lib/password-policy";
 import { useResendCountdown } from "../../lib/resend-countdown";
-import type { LoginLabels, LoginMethod, LoginPageProps, LoginResult } from "./types";
+import type { LoginMethod, LoginPageProps, LoginResult } from "./types";
 
 /** Both methods in tab order; the host opts out by passing its own list. */
 const DEFAULT_METHODS = ["password", "verificationCode"] as const satisfies readonly LoginMethod[];
