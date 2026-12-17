@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
 
+import type { LoginProviderId, LoginProviderLocale } from "../../lib/login-providers";
+
+export type { LoginProviderId, LoginProviderLocale };
+
 /**
  * Every string the page renders. The host supplies translated copy; the module
  * owns no user-facing text of its own, so a host that follows the fewbie
@@ -37,14 +41,16 @@ export interface LoginLabels {
   totpSubmit: string;
 }
 
-/** One third-party sign-in entry; the host owns the URL and the brand mark. */
+/**
+ * One third-party sign-in entry. The button itself belongs to the module: the
+ * brand mark and the brand name come from the `loginProviders` catalog, so the
+ * host only picks which providers it supports, in what order, and where each
+ * one starts its handshake.
+ */
 export interface LoginOAuthProvider {
-  /** Stable key for React, e.g. "google". */
-  id: string;
-  label: string;
+  id: LoginProviderId;
   /** Absolute URL of the provider's backend entry point. */
   href: string;
-  icon?: ReactNode;
 }
 
 export interface LoginCredentials {
@@ -95,6 +101,8 @@ export interface LoginPageProps {
   notices?: ReactNode;
   /** Third-party providers; the divider is hidden when empty. */
   oauthProviders?: LoginOAuthProvider[];
+  /** Language of the bundled provider brand names; defaults to "en". */
+  locale?: LoginProviderLocale;
   /** Called after a successful sign-in; the host navigates. */
   onSignedIn?: () => void;
   /** Called after a verification code was sent; the host may toast. */

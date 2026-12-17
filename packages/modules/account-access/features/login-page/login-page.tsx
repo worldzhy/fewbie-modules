@@ -9,6 +9,7 @@ import { Input } from "@/fewbie/ui/input";
 import { Label } from "@/fewbie/ui/label";
 import { Tabs, TabsList, TabsTrigger } from "@/fewbie/ui/tabs";
 import { TotpChallenge } from "./totp-challenge";
+import { loginProviders } from "../../lib/login-providers";
 import type { LoginPageProps, LoginResult } from "./types";
 
 type LoginMode = "password" | "code";
@@ -28,6 +29,7 @@ export function LoginPage({
   port,
   notices,
   oauthProviders,
+  locale = "en",
   onSignedIn,
   onCodeSent,
   onError,
@@ -361,14 +363,19 @@ export function LoginPage({
                 <span className="bg-card px-2 text-muted-foreground">{labels.orContinueWith}</span>
               </div>
             </div>
-            {oauthProviders?.map((provider, index) => (
-              <Button key={provider.id} asChild variant="outline" className={index === 0 ? "w-full" : "mt-3 w-full"}>
-                <a href={provider.href}>
-                  {provider.icon && <span className="mr-2 inline-flex items-center">{provider.icon}</span>}
-                  {provider.label}
-                </a>
-              </Button>
-            ))}
+            {oauthProviders?.map((provider, index) => {
+              // Brand mark and brand name come from the catalog, so the button
+              // looks the same on every host that enables this provider.
+              const { mark: Mark, names } = loginProviders[provider.id];
+              return (
+                <Button key={provider.id} asChild variant="outline" className={index === 0 ? "w-full" : "mt-3 w-full"}>
+                  <a href={provider.href}>
+                    <Mark className="mr-2 h-4 w-4" />
+                    {names[locale]}
+                  </a>
+                </Button>
+              );
+            })}
           </div>
         )}
       </CardContent>
