@@ -82,7 +82,12 @@ export function SelectTrigger({ children, ...props }: React.HTMLAttributes<HTMLB
   );
 }
 
-export function SelectValue() {
+/**
+ * The real `SelectValue` takes Radix's props, `placeholder` included; the double
+ * renders no trigger line, so it only needs to accept the same props to keep
+ * module code type-checking against the host surface.
+ */
+export function SelectValue(_props: { placeholder?: React.ReactNode }) {
   return null;
 }
 
