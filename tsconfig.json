@@ -12,10 +12,6 @@
     "resolveJsonModule": true,
     "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
     "paths": {
-      "@/fewbie/modules/account-access/lib/auth": ["./packages/modules/account-access/lib/auth.ts"],
-      "@/fewbie/modules/account-access/lib/password-policy": [
-        "./packages/modules/account-access/lib/password-policy.ts"
-      ],
       "@/fewbie/modules/sse-stream/lib/sse-stream": ["./packages/modules/sse-stream/lib/sse-stream.ts"],
       "@/fewbie/modules/console-kit/components/pagination-bar": [
         "./packages/modules/console-kit/components/pagination-bar.tsx"

@@ -1,11 +1,16 @@
 /**
  * Sign-in marks, kept inline so every host renders the same provider assets
- * without copying the SVG paths. `login-providers.tsx` pairs each mark with its
+ * without copying the SVG paths. `login-providers.ts` pairs each mark with its
  * brand name; hosts pick providers by id and never pass an asset of their own.
  */
 
+/** Props every mark accepts; the size comes from the host's icon slot. */
+export interface ProviderMarkProps {
+  className?: string;
+}
+
 /** Google "G" mark. */
-export function GoogleMark({ className }: { className?: string }) {
+export function GoogleMark({ className }: ProviderMarkProps) {
   return (
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className={className}>
       <path
@@ -37,7 +42,7 @@ export function GoogleMark({ className }: { className?: string }) {
  * box on its wide axis — the share the Google G fills of its own canvas — so a
  * host that puts both marks in the same slot renders them at one optical size.
  */
-export function LarkMark({ className }: { className?: string }) {
+export function LarkMark({ className }: ProviderMarkProps) {
   return (
     <svg
       viewBox="43.64 34.12 444.95 444.95"
@@ -74,7 +79,7 @@ export function LarkMark({ className }: { className?: string }) {
  * 32-unit drawing, and the inset square leaves it filling ~92% of the icon box
  * on its tall axis, the share the Google G fills of its own canvas.
  */
-export function NightWatchMark({ className }: { className?: string }) {
+export function NightWatchMark({ className }: ProviderMarkProps) {
   return (
     <svg
       viewBox="1.28 1.28 29.45 29.45"

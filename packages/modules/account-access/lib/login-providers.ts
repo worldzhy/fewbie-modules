@@ -1,12 +1,12 @@
 import type { ComponentType } from "react";
 
-import { GoogleMark, LarkMark, NightWatchMark } from "./provider-marks";
+import { GoogleMark, LarkMark, NightWatchMark, type ProviderMarkProps } from "./provider-marks";
 
 /** Languages the bundled brand names are written in. */
 export type LoginProviderLocale = "en" | "zh";
 
 interface LoginProviderBrand {
-  mark: ComponentType<{ className?: string }>;
+  mark: ComponentType<ProviderMarkProps>;
   /** Brand proper nouns; "飞书" is the Chinese name of Lark. */
   names: Record<LoginProviderLocale, string>;
 }

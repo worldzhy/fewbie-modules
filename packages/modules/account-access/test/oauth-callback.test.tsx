@@ -114,7 +114,7 @@ describe("oauth-callback session branch", () => {
       vi.mocked(port.validateSession).mock.invocationCallOrder[0],
     );
     expect(onSessionEstablished).toHaveBeenCalledOnce();
-    expect(notice.success).toHaveBeenCalledWith("label:loginSuccess");
+    expect(notice.success).toHaveBeenCalledWith("label:oauthLoginSuccess");
     expect(window.location.hash).toBe("");
     expect(window.location.search).toBe("?keep=1");
     expect(document.cookie).not.toContain(OAUTH_PROOF_COOKIE);
