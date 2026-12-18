@@ -14,12 +14,6 @@ export default defineConfig({
     alias: {
       // Item-provided lib modules resolve to the modules themselves; everything
       // else under `@/` is the framework surface the harness stubs.
-      "@/fewbie/modules/account-access/lib/auth": fileURLToPath(
-        new URL("./packages/modules/account-access/lib/auth.ts", import.meta.url),
-      ),
-      "@/fewbie/modules/account-access/lib/password-policy": fileURLToPath(
-        new URL("./packages/modules/account-access/lib/password-policy.ts", import.meta.url),
-      ),
       "@/fewbie/modules/sse-stream/lib/sse-stream": fileURLToPath(
         new URL("./packages/modules/sse-stream/lib/sse-stream.ts", import.meta.url),
       ),
