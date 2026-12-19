@@ -21,6 +21,9 @@ export interface NotificationCenterLabels {
   ariaScope: string;
   allScopes: string;
   emptyFiltered: string;
+  /** Shown when the page request rejects; the retry action re-runs it. */
+  loadFailed: string;
+  retry: string;
   dayToday: string;
   dayYesterday: string;
   totalNotifications: (count: number) => string;

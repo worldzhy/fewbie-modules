@@ -17,7 +17,7 @@ export {
   severityLabelKey,
   stripTitleMarker,
 } from "./format";
-export { usePolled, type PolledResult } from "./polling";
+export { usePolled, useReportedPollError, type PolledResult } from "./polling";
 export {
   NotificationPresentationProvider,
   useNotificationPresentation,
