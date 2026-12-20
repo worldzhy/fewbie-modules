@@ -119,7 +119,7 @@ export function NotificationDetailSheet({
 }
 
 function DeliveryReasonBlock({ notificationId }: { notificationId: string }) {
-  const { labels, locale, timeZone, loadDeliveryAttempt } = useNotificationPresentation();
+  const { labels, locale, timeZone, loadDeliveryAttempt, onError } = useNotificationPresentation();
   const [open, setOpen] = useState(false);
   const [attempt, setAttempt] = useState<NotificationDeliveryAttempt | null>(null);
   const [busy, setBusy] = useState(false);
@@ -134,7 +134,10 @@ function DeliveryReasonBlock({ notificationId }: { notificationId: string }) {
     setBusy(true);
     load(notificationId)
       .then((result) => setAttempt(result))
-      .catch(() => setAttempt(null))
+      .catch((error) => {
+        setAttempt(null);
+        onError?.(error);
+      })
       .finally(() => setBusy(false));
   };
 

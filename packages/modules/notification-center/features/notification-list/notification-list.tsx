@@ -404,25 +404,29 @@ function NotificationCenterContent(props: NotificationCenterContentProps) {
                     <span className="text-sm">{labels.emptyFiltered}</span>
                   </div>
                 ) : (
-                  dayGroups.map((day) => (
-                    <div key={day.label}>
-                      <div className="sticky top-0 z-10 border-b border-border/60 bg-card/95 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
-                        {day.label === "today"
-                          ? labels.dayToday
-                          : day.label === "yesterday"
-                            ? labels.dayYesterday
-                            : formatDayLabel(day.label, locale)}
+                  dayGroups.map((day) => {
+                    const relativeCopy =
+                      day.label === "today" ? labels.dayToday : day.label === "yesterday" ? labels.dayYesterday : null;
+                    // An undated bucket has no headline at all.
+                    const headline = relativeCopy ?? formatDayLabel(day.label, locale);
+                    return (
+                      <div key={day.label}>
+                        {headline ? (
+                          <div className="sticky top-0 z-10 border-b border-border/60 bg-card/95 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+                            {headline}
+                          </div>
+                        ) : null}
+                        {day.groups.map((group) => (
+                          <NotificationRow
+                            key={group.key}
+                            group={group}
+                            selected={isDesktop && group.key === selectedGroupKey}
+                            onSelect={handleRowSelect}
+                          />
+                        ))}
                       </div>
-                      {day.groups.map((group) => (
-                        <NotificationRow
-                          key={group.key}
-                          group={group}
-                          selected={isDesktop && group.key === selectedGroupKey}
-                          onSelect={handleRowSelect}
-                        />
-                      ))}
-                    </div>
-                  ))
+                    );
+                  })
                 )}
               </div>
 

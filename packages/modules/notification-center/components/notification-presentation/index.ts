@@ -12,6 +12,7 @@ export {
   formatRelativeTime,
   formatTimestamp,
   interpolate,
+  parseTimestamp,
   resolveLocale,
   severityBadgeClass,
   severityLabelKey,

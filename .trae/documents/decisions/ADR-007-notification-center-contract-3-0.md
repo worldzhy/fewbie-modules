@@ -3,6 +3,7 @@
 状态：已采纳
 日期：2026-12-20
 更新：2026-12-20 — 按 D1–D6 落地于 fewbie-modules，并同步两个已装配宿主；采纳时更正标签计数为 49 → 50（`-openAlertCenter`、`badgeAlertRecovered→badgeRecovered`、`+loadFailed`、`+retry`）
+更新：2026-12-20 — 随后的 P3 清理（R114-06/-07/-08/-10/-11）不改契约：端口注释写明 newest-first、无效时间戳回落 `—`、删除死 hook `useOptionalNotificationPresentation`、全页共享一条 60s 心跳并缓存 `Intl.RelativeTimeFormat`、投递原因查询失败经 `onError` 上报
 关系：落实 round 114 评审（`reviews/expert-review-2026-12-20-round114-notification-center.md`）的 R114-01/-02/-03/-04/-05；补充 ADR-002 D1（只清了 `project` 轴）与 devbie ADR-077 D3「2026-11-24 修订」的实施
 Supersedes: 无（ADR-002 D1 继续生效，本 ADR 清同一规则的剩余部分）
 

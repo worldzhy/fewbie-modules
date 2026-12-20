@@ -45,6 +45,10 @@ export interface NotificationCenterQuery {
 
 /** One page of records plus the counters the toolbar renders. */
 export interface NotificationCenterPage {
+  /**
+   * Rows in newest-first order. Merged rows show their first record's time, so
+   * the order is part of the port contract, not a host preference.
+   */
   records: NotificationRecord[];
   total: number;
   unreadCount: number;

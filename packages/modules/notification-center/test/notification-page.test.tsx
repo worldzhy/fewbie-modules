@@ -136,6 +136,15 @@ describe("notification-center page conformance", () => {
     expect(onNavigate).toHaveBeenCalledWith("/alerts");
   });
 
+  it("renders a dash instead of throwing when a timestamp cannot be parsed", async () => {
+    const { container } = setup(vi.fn().mockResolvedValue(page([record({ createdAt: "not-a-date" })])));
+
+    await screen.findAllByText("Deploy failed");
+    const time = container.querySelector("time");
+    expect(time?.textContent).toBe("—");
+    expect(time?.getAttribute("datetime")).toBeNull();
+  });
+
   it("renders no secondary action when the host declares none", async () => {
     setup(vi.fn().mockResolvedValue(page([record()])));
 
