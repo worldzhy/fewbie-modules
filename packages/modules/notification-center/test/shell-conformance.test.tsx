@@ -66,7 +66,6 @@ describe("notification-center-shell conformance", () => {
           notificationKey: "task.failed",
           title: "Deploy failed",
           severity: "high",
-          status: "active",
           read: false,
           createdAt: new Date().toISOString(),
         },
